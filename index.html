@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ceb"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rizal’s Family Tree</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+
+:root
+{
+  --page:#e9d9ae;
+  --ink:#4a2c0a;
+  --gold1:#f7d56b;
+  --gold2:#c98f1c;
+  --gold3:#8a5a0c;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)
+}
+
+:root:not([data-theme="light"]){}
+
+@media (prefers-color-scheme:dark)
+  {
+    :root:not([data-theme="light"]){--page:#2a1d0e}
+  }
+
+:root[data-theme="dark"]
+{
+  --page:#2a1d0e
+
+}
+html
+  {
+  scroll-padding-top:env(safe-area-inset-top,0px)
+  }
+
+*
+  {
+    box-sizing:border-box
+  }
+
+body
+  {
+    margin:0;
+    background:var(--page);
+    font-family:'Cormorant Garamond',Georgia,serif;
+    color:var(--ink)
+  }
+
+.wrap
+  {
+    overflow-x:auto;
+    padding:12px
+  }
+
+.stage
+{
+  position:relative;
+  container-type:inline-size;
+  width:100%;
+  min-width:600px;
+  max-width:1000px;
+  margin:0 auto;
+  aspect-ratio:3/2;
+  overflow:hidden;
+  border-radius:6px;
+  border:4px double #b8861f;
+  box-shadow:0 0 0 3px #e8b94a inset,0 10px 30px rgba(0,0,0,.35);
+  background:radial-gradient(ellipse at 50% 45%,#fbeab4 0%,#f2d98e 45%,#dcae55 100%)
+
+}
+
+.stage:before
+{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(120,70,10,.35) 100%);
+  pointer-events:none;
+  z-index:6
+}
+
+.tree
+{
+  position:absolute;
+  left:6%;
+  top:8%;
+  width:88%;
+  z-index:1;
+  filter:saturate(1.05)
+}
+
+svg.lines
+{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  pointer-events:none
+}
+
+svg.lines path
+{
+  fill:none;
+  stroke:#d9a62e;
+  stroke-width:5;
+  stroke-linecap:round;
+  filter:drop-shadow(0 2px 1px rgba(60,30,0,.5))
+}
+
+.corner
+{
+  position:absolute;
+  font-size:5cqw;
+  color:#a8741a;
+  opacity:.7;
+  z-index:5;
+  line-height:1
+}
+
+.c1
+{
+  left:1.2%;
+  top:.5%
+}
+
+.c2
+{
+  right:1.2%;
+  top:.5%;
+  transform:scaleX(-1)
+}
+
+.c3
+{
+  left:1.2%;
+  bottom:.5%;
+  transform:scaleY(-1)
+}
+
+.c4
+{
+  right:1.2%;
+  bottom:.5%;transform:scale(-1)
+}
+
+
+.banner{
+  position:absolute;
+  left:50%;
+  top:1.2%;
+  transform:translateX(-50%);
+  width:auto;
+  white-space:nowrap;
+  z-index:7;
+  text-align:center;
+  font-family:'Cinzel',Georgia,serif;
+  font-weight:900;
+  font-size:3cqw;
+  letter-spacing:.02em;
+  color:#4a2606;
+  padding:.8cqw 4cqw;
+  background:linear-gradient(#f9dc82,#e3ae3b 60%,#d39a26);
+  clip-path:polygon(0 18%,6% 18%,6% 0,94% 0,94% 18%,100% 18%,97% 60%,100% 100%,94% 100%,94% 88%,6% 88%,6% 100%,0 100%,3% 60%);
+  text-shadow:0 1px 0 #ffe9a0;
+}
+
+.node
+{
+  position:absolute;
+  width:var(--w);
+  transform:translate(-50%,-50%);
+  z-index:4
+}
+
+.frame
+{
+  display:block;
+  position:relative;
+  width:100%;
+  aspect-ratio:5/6;
+  border-radius:50%;
+  padding:.55cqw;
+  background:linear-gradient(135deg,var(--gold1),var(--gold2) 45%,var(--gold3) 55%,var(--gold1));
+  box-shadow:0 .4cqw 1cqw rgba(40,20,0,.5)
+}
+
+.frame img
+{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+  border-radius:50%;
+  display:block;
+  border:.25cqw solid #5a3a0e;
+  background:#e9d7a8
+}
+
+.label
+{
+  position:absolute;
+  left:50%;
+  top:100%;
+  transform:translate(-50%,-22%);
+  width:150%;
+  text-align:center;
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:700;
+  font-size:1.55cqw;
+  line-height:1.15;
+  color:#2f1a05;
+  padding:.55cqw .8cqw .7cqw;
+  background:linear-gradient(#fbe08a,#e6b445 70%,#d5a02c);
+  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+  box-shadow:0 2px 3px rgba(0,0,0,.3)
+}
+
+.main .label
+{
+  font-size:2.1cqw;
+  width:115%;
+  padding:.7cqw .8cqw
+}
+
+.parent .label
+{
+  font-size:1.75cqw;
+  width:125%
+}
+
+.empty
+{
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center
+}
+
+.empty input
+{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  cursor:pointer;
+  width:100%;
+  height:100%
+}
+
+.empty:focus-within
+{
+  outline:3px solid #fff;
+  outline-offset:3px
+}
+
+.empty #cplus
+{
+  position:absolute;
+  inset:.55cqw;
+  border-radius:50%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:#ead9a6;
+  border:.25cqw dashed #7a5214;
+  font-size:3.2cqw;
+  color:#7a5214;
+  line-height:1
+}
+
+.empty small
+{
+  font-size:1.1cqw;
+  margin-top:.3cqw;
+  font-weight:700
+}
+
+.empty img
+{
+  position:absolute;
+  inset:.55cqw;
+  width:calc(100% - 1.1cqw);
+  height:calc(100% - 1.1cqw)
+}
+
+.node
+{
+  cursor:pointer
+}
+
+.node .frame
+{
+  transition:transform .3s ease, box-shadow .3s ease;
+  animation:pop .6s ease backwards;
+}
+
+.node:hover,.node:focus-visible
+{
+  z-index:5
+}
+
+.node:hover .frame,.node:focus-visible .frame
+{
+  transform:translateY(-.6cqw) scale(1.1);
+  box-shadow:0 1cqw 2cqw rgba(40,20,0,.55),0 0 2cqw rgba(255,215,90,.9);
+}
+
+.node:focus-visible
+{
+  outline:none
+}
+
+.node:focus-visible .frame
+{
+  outline:3px solid #fff;
+  outline-offset:3px
+}
+
+@keyframes pop{
+  from{opacity:0;transform:scale(.6)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(30,15,0,.7);
+  padding:16px;
+}
+
+.modal[hidden]
+{
+  display:none
+}
+
+.card
+{
+  position:relative;
+  max-width:450px;
+  width:100%;
+  text-align:center;
+  background:radial-gradient(ellipse at center,#fbeab4,#e8c677);
+  border:4px double #b8861f;border-radius:10px;padding:24px 20px;
+  box-shadow:0 10px 40px rgba(0,0,0,.5);
+  animation:pop .3s ease;
+  height: 550px;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.card img{
+  width:200px;
+  height:240px;
+  object-fit:cover;
+  object-position:center 20%;
+  border-radius:50%;
+  border:6px solid #c98f1c;
+}
+
+.card h2
+{
+  margin:14px 0 6px;
+  font-family:'Cinzel',Georgia,serif;
+  font-size:1.5rem;
+  color:#4a2606;
+}
+
+.card p
+{
+  max-height: 160px;
+  overflow-y: auto;
+  overflow-wrap: break-word;
+  text-align: justify;
+  padding: 8px;
+  margin:0;
+  font-size:1.15rem;
+  line-height:1.4;
+  color:#3b2208
+}
+
+.close
+{
+  position:absolute;
+  top:6px;
+  right:10px;
+  border:0;
+  background:none;
+  font-size:2rem;
+  line-height:1;
+  color:#4a2606;
+  cursor:pointer;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .node .frame{animation:none;transition:none}
+  .card{animation:none}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="stage">
+    <span class="corner c1">❦</span>
+    <span class="corner c2">❦</span>
+    <span class="corner c3">❦</span>
+    <span class="corner c4">❦</span>
+
+<div class="modal" id="modal" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="mname">
+    <button class="close" id="mclose" aria-label="Isira">×</button>
+    <img id="mimg" alt="">
+    <h2 id="mname"></h2>
+    <p id="minfo"></p>
+  </div>
+</div>
+
+<img class="tree" src="images/tree.webp" alt="">
+<svg class="lines" viewBox="0 0 1536 1024" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M246 385 C246 440 611 420 768 470"/>
+  <path d="M492 385 C492 440 685 420 768 470"/>
+  <path d="M1044 385 C1044 440 851 420 768 470"/>
+  <path d="M1290 385 C1290 440 925 420 768 470"/>
+  <path d="M154 680 C154 730 584 700 768 740"/>
+  <path d="M399 680 C399 730 657 700 768 740"/>
+  <path d="M645 680 C645 730 731 700 768 740"/>
+  <path d="M891 680 C891 730 805 700 768 740"/>
+  <path d="M1137 680 C1137 730 879 700 768 740"/>
+  <path d="M1382 680 C1382 730 952 700 768 740"/>
+  <path d="M768 420 L768 700"/>
+  <path d="M599 905 C599 780 768 820 768 760"/>
+  <path d="M937 905 C937 780 768 820 768 760"/>
+</svg>
+
+<h1 class="banner" style="margin:0">RIZAL’S FAMILY TREE</h1>
+
+<div class="node" style="left:16%;top:23%;--w:9cqw"
+   data-info="Only brother and confidant of José Rizal and the second child. He became as a second father to Jose Rizal. Studied at San José College in Manila. Just like his father, Paciano became a farmer. It was his idea to send Jose to continue his studies in Spain. After his younger brother´ excecution, he joined the Philippine revolution and became a combat General. After the Revolution, he retired to his farm in Los Boños where he lived as a gentleman farmer and died on April 13, 1930, an old bachelor aged 79. he had two children by his mistress (Severina Decena).">
+  <div class="frame"><img src="images/paciano.jpg" alt="Paciano"></div>
+  <div class="label">Paciano<br>(1851-1930)</div>
+</div>
+
+<div class="node" style="left:32%;top:23%;--w:9cqw"
+  data-info="The third child. Her pet name was Sisa. She married Antonio Lopez a teacher and musician of Morong (Rizal).">
+  <div class="frame"><img src="images/narcisa.jpg" alt="Narcisa"></div>
+  <div class="label">Narcisa<br>(1852-1939)</div>
+</div>
+
+<div class="node main" style="left:50%;top:24%;--w:13cqw"
+  data-info="The second son and the seventh child. The greatest Filipino hero and a tremendous genius. His nickbname was Pepe. During his excile in Dapitan he lived together with Josephine Bracken, an Irisch girl from Hong-Kong. They had a son with her but their baby son died a few hours after birth. Rizal named him Francisco after his father and buried him in Dapitan. José was executed by the Spaniards on December 30,1896.">
+  <div class="frame"><img src="images/jose.jpg" alt="José"></div>
+  <div class="label">José Rizal<br>(1861-1896)</div>
+</div>
+
+<div class="node" style="left:68%;top:23%;--w:9cqw"
+  data-info="The eighth among the Rizal children, died at the age of three due to an illness. Her pet name was Concha. As an older brother, Jose, who was four at that time (in 1865), grieved so bitterly. He recalled having cried so hard for the first time due to love and sorrow for their loss. According to him, Till then I had shed tears only for my own faults which my loving, prudent mother well knew how to correct.">
+  <div class="frame"><img src="images/concepcion.jpg" alt="Concepcion"></div>
+  <div class="label">Concepcion<br>(1862-1865)</div>
+</div>
+
+
+<div class="node" style="left:84%;top:23%;--w:9cqw"
+  data-info="Josefa Rizal or Panggoy had epilepsy. She was the ninth child of the family. She died in 1945 at the age of 80. Due to her illness she never got married and died as spinster.">
+  <div class="frame"><img src="images/josefa.jpg" alt="Josefa"></div>
+  <div class="label">Josefa<br>(1865-1945)</div>
+</div>
+
+<div class="node" style="left:10%;top:52%;--w:9cqw"
+data-info="Eldest child of the Rizal-Alonzo marriage. Her nickname was Neneng. She had five children by her husband Manuel T. Hidalgo of Tanawan, Batangas.">
+  <div class="frame"><img src="images/saturnina.jpg" alt="Saturnina"></div>
+  <div class="label">Saturnina<br>(1850-1913)</div>
+</div>
+
+<div class="node" style="left:26%;top:52%;--w:9cqw"
+  data-info="The fourth child. Ypia was her pet name. Married Silvestre Ubaldo, a telegraph operator from Manila; she died in 1887 from child birth.">
+  <div class="frame"><img src="images/olimpia.jpg" alt="Olimpia"></div>
+  <div class="label">Olimpia<br>(1855-1887)</div>
+</div>
+
+<div class="node" style="left:42%;top:52%;--w:9cqw"
+  data-info="The fifth child. Married Mariano Herbosa of Calamba. He was the nephew of Father Casanas. Herbosa died of cholera in 1889 and was denied a Christian burial because Dr. Rizal was his brother-in-law.">
+  <div class="frame"><img src="images/lucia.jpg" alt="Lucía"></div>
+  <div class="label">Lucía<br>(1857-1919)</div>
+</div>
+
+<div class="node" style="left:58%;top:52%;--w:9cqw"
+  data-info="The sixth child. Her nickname was Biang. Married Daniel Faustino Cruz of Biñan, Laguna.">
+  <div class="frame"><img src="images/maria.jpg" alt="María"></div>
+  <div class="label">María<br>(1859-1945)</div>
+</div>
+
+<div class="node" style="left:74%;top:52%;--w:9cqw"
+  data-info="The tenth child. She was the longest living family member. They gave her the pet name Trining. Like her sister Josefa, she never got married and also died an old maid at the age of 83.">
+  <div class="frame"><img src="images/trinidad.jpg" alt="Trinidad"></div>
+  <div class="label">Trinidad<br>(1868-1951)</div>
+</div>
+
+<div class="node" style="left:90%;top:52%;--w:9cqw"
+  data-info="She was the youngest child of the Rizal-Mercado clan. Choleng was het pet name. She later got married to Pantaleon Quintero, a native from Calamba, Laguna.">
+  <div class="frame"><img src="images/soledad.jpg" alt="Soledad"></div>
+  <div class="label">Soledad<br>(1870-1927)</div>
+</div>
+
+<div class="node parent" style="left:39%;top:80%;--w:12cqw"
+  data-info="The father of José Rizal was the youngest of the 13 offspring's of Juan and Cirila Mercado. Born in Biñan, Laguna on May 11, 1818. He studied Latin and Philosophy at the San José College in Manila. After his parents death he moved to Calamba and became a tenant-farmer of the Dominican-owned hacienda. He was a hardy and independent man, a hardworking man of few words. He died in Manila on January 5, 1898 at the age of 80. Rizal called his father affectionately a model of fathers.">
+  <div class="frame"><img src="images/francisco.jpg" alt="Francisco Mercado"></div>
+  <div class="label">Francisco Mercado<br>(1818-1898)</div>
+</div>
+
+<div class="node parent" style="left:61%;top:80%;--w:12cqw"
+  data-info="Dr. Rizal's mother was born in Manila on November 8, 1826 as the second child of Lorenzo Alonso and Brijida de Quintos. She went to school at the College of Santa Rosa. She was a remarkable woman, she possessed refined culture, literary talent, business ability and the fortitude of Spartan women. Rizal wrote about his loving mother (My mother is a woman of more than ordinary culture; she is a mathematician and has read many books. She died in Manila on August 16, 1911, at the age of 85, in her house in San Fernando Street, Binondo. Shortly before her death, the Philippine government offered her a life pension. She Courteously rejected it saying, My Family has never been patriotic for money. If the government has plenty of funds and does not know what to do with them, better reduce taxes. Such remark truly befitted her as a worthy mother of a national here)">
+  <div class="frame"><img src="images/teodora.jpg" alt="Teodora Alonso"></div>
+  <div class="label">Teodora Alonso<br>(1829-1911)</div>
+</div>
+
+</main>
+</div>
+<script>
+
+(function(){
+  var modal=document.getElementById('modal'),
+      mimg=document.getElementById('mimg'),
+      mname=document.getElementById('mname'),
+      minfo=document.getElementById('minfo');
+
+  function openModal(n){
+    mimg.src=n.querySelector('img').src;
+    mimg.alt=n.querySelector('img').alt;
+    mname.textContent=n.querySelector('.label').textContent;
+    minfo.textContent=n.dataset.info||'';
+    modal.hidden=false;
+  }
+  function closeModal(){modal.hidden=true}
+
+  document.querySelectorAll('.node').forEach(function(n,i){
+    n.tabIndex=0;
+    n.setAttribute('role','button');
+    n.querySelector('.frame').style.animationDelay=(i*0.08)+'s';
+    n.addEventListener('click',function(){openModal(n)});
+    n.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(n)}
+    });
+  });
+
+  document.getElementById('mclose').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+})();
+</script>
+</body>
+</html>
